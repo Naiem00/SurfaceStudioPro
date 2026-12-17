@@ -11,10 +11,10 @@ public sealed class BoostFixture : IDisposable
 {
     public string Dir = Path.Combine(Path.GetTempPath(), "ssp-boost-" + Guid.NewGuid().ToString("N"));
     public string RegKey = @"Software\SurfaceStudioProTests\" + Guid.NewGuid().ToString("N");
-    public FakeStartup Startup = new();
-    public FakeFx Fx = new();
-    public FakePower Power = new();
-    public FakeBrightness Brightness = new();
+    internal FakeStartup Startup = new();
+    internal FakeFx Fx = new();
+    internal FakePower Power = new();
+    internal FakeBrightness Brightness = new();
     public AuditLog Audit;
     public BackupStore Backups;
     public BoostEngine Engine;
