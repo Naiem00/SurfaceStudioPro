@@ -1,6 +1,6 @@
 using System.ComponentModel;
 using System.Windows;
-using System.Windows.Animation;
+using System.Windows.Media.Animation;
 using SurfaceStudioPro.App.Services;
 using SurfaceStudioPro.App.ViewModels;
 using SurfaceStudioPro.Core;
