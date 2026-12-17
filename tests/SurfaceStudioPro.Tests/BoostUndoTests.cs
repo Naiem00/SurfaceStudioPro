@@ -41,7 +41,7 @@ public sealed class BoostFixture : IDisposable
     }
     public void Dispose()
     {
-        try { Registry.CurrentUser.DeleteSubKeyTree(@"Software\SurfaceStudioProTests", false); } catch { }
+        try { Registry.CurrentUser.DeleteSubKeyTree(RegKey, false); } catch { }
         try { Directory.Delete(Dir, true); } catch { }
     }
 }
