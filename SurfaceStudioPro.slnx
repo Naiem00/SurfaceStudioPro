@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SurfaceStudioPro.Core/SurfaceStudioPro.Core.csproj" />
+    <Project Path="src/SurfaceStudioPro.App/SurfaceStudioPro.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SurfaceStudioPro.Tests/SurfaceStudioPro.Tests.csproj" />
+  </Folder>
+</Solution>
