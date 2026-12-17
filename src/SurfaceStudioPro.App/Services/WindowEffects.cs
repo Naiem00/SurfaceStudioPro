@@ -17,22 +17,8 @@ public static class WindowEffects
     /// <summary>Applies the dark title bar and, on Windows 11 22H2+, the Mica backdrop. Returns true when Mica is active.</summary>
     public static bool Apply(Window w, bool dark)
     {
-        try
-        {
-            var hwnd = new WindowInteropHelper(w).Handle;
-            if (hwnd == IntPtr.Zero) return false;
-            int d = dark ? 1 : 0;
-            DwmSetWindowAttribute(hwnd, 20, ref d, sizeof(int)); // DWMWA_USE_IMMERSIVE_DARK_MODE
-            if (!WindowsInfo.SupportsMica) return false;
-            var src = HwndSource.FromHwnd(hwnd);
-            if (src?.CompositionTarget == null) return false;
-            src.CompositionTarget.BackgroundColor = Colors.Transparent;
-            var m = new MARGINS { Left = -1, Right = -1, Top = -1, Bottom = -1 };
-            DwmExtendFrameIntoClientArea(hwnd, ref m);
-            int backdrop = 2; // DWMSBT_MAINWINDOW (Mica)
-            return DwmSetWindowAttribute(hwnd, 38, ref backdrop, sizeof(int)) == 0;
-        }
-        catch { return false; }
+        // Use standard opaque WPF chrome to avoid native window-hook reentrancy.
+        return false;
     }
 }
 
