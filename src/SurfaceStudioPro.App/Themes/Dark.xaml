@@ -1,0 +1,29 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="WindowBg" Color="#0A1020"/>
+    <SolidColorBrush x:Key="SidebarBg" Color="#0D1528"/>
+    <SolidColorBrush x:Key="CardBg" Color="#141D33"/>
+    <SolidColorBrush x:Key="CardBg2" Color="#1A2540"/>
+    <SolidColorBrush x:Key="CardBorder" Color="#243152"/>
+    <SolidColorBrush x:Key="InputBg" Color="#0F1830"/>
+    <SolidColorBrush x:Key="TrackBg" Color="#26324F"/>
+    <SolidColorBrush x:Key="HoverBg" Color="#1C2947"/>
+    <SolidColorBrush x:Key="SelectedBg" Color="#22335C"/>
+    <SolidColorBrush x:Key="TextPrimary" Color="#EAF0FB"/>
+    <SolidColorBrush x:Key="TextSecondary" Color="#A3B1CC"/>
+    <SolidColorBrush x:Key="TextMuted" Color="#74829F"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#4C8DFF"/>
+    <SolidColorBrush x:Key="AccentText" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="GoodBrush" Color="#3DD68C"/>
+    <SolidColorBrush x:Key="WarnBrush" Color="#F5B94A"/>
+    <SolidColorBrush x:Key="BadBrush" Color="#FF6B6B"/>
+    <SolidColorBrush x:Key="ChartFill" Color="#334C8DFF"/>
+    <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#4C8DFF" Offset="0"/>
+        <GradientStop Color="#7A62FF" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="HeroGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#1B2C57" Offset="0"/>
+        <GradientStop Color="#141D33" Offset="1"/>
+    </LinearGradientBrush>
+</ResourceDictionary>

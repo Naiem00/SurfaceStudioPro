@@ -1,0 +1,15 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="DashboardView.xaml"/>
+        <ResourceDictionary Source="BoostView.xaml"/>
+        <ResourceDictionary Source="ProfilesView.xaml"/>
+        <ResourceDictionary Source="StartupView.xaml"/>
+        <ResourceDictionary Source="StorageView.xaml"/>
+        <ResourceDictionary Source="BatteryView.xaml"/>
+        <ResourceDictionary Source="EntertainmentView.xaml"/>
+        <ResourceDictionary Source="DiagnosticsView.xaml"/>
+        <ResourceDictionary Source="AdvisorView.xaml"/>
+        <ResourceDictionary Source="SettingsView.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

@@ -1,0 +1,55 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:m="clr-namespace:SurfaceStudioPro.App.Markup"
+                    xmlns:c="clr-namespace:SurfaceStudioPro.App.Controls"
+                    xmlns:vm="clr-namespace:SurfaceStudioPro.App.ViewModels">
+    <DataTemplate DataType="{x:Type vm:DiagnosticsViewModel}">
+        <StackPanel>
+            <TextBlock Style="{StaticResource TitleText}" Text="{m:T diag_title}"/>
+            <TextBlock Style="{StaticResource SubText}" Text="{m:T diag_subtitle}" Margin="0,4,0,16"/>
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <WrapPanel>
+                        <Button Style="{StaticResource PrimaryButton}" Command="{Binding RunCommand}" Content="{m:T diag_run}"/>
+                        <Button Command="{Binding ExportCommand}" Content="{m:T diag_export}"/>
+                        <Button Command="{Binding CancelCommand}" Content="{m:T cancel}" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"/>
+                    </WrapPanel>
+                    <TextBlock Style="{StaticResource BodyText}" Text="{Binding Status}" Margin="0,12,0,0"/>
+                    <TextBlock Style="{StaticResource CaptionText}" Text="{m:T diag_privacy}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+            <ItemsControl ItemsSource="{Binding Sections}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource SectionText}" Text="{Binding Title}" Margin="0,0,0,8"/>
+                                <ItemsControl ItemsSource="{Binding Items}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,3">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                                <TextBlock Style="{StaticResource SubText}" Text="{Binding Label}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Label}"/>
+                                                <TextBlock Grid.Column="1" Style="{StaticResource BodyText}" Text="{Binding Value}"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Style="{StaticResource SectionText}" Text="{m:T diag_tools}" Margin="0,8,0,10"/>
+            <ItemsControl ItemsSource="{Binding Tools}">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Margin="0,0,8,8" Content="{Binding Label}" CommandParameter="{Binding}"
+                                Command="{Binding DataContext.OpenToolCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </DataTemplate>
+</ResourceDictionary>

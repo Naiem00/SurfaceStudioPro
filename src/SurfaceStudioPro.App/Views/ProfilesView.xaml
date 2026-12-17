@@ -1,0 +1,80 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:m="clr-namespace:SurfaceStudioPro.App.Markup"
+                    xmlns:c="clr-namespace:SurfaceStudioPro.App.Controls"
+                    xmlns:vm="clr-namespace:SurfaceStudioPro.App.ViewModels">
+    <DataTemplate DataType="{x:Type vm:ProfilesViewModel}">
+        <StackPanel>
+            <TextBlock Style="{StaticResource TitleText}" Text="{m:T prof_title}"/>
+            <TextBlock Style="{StaticResource SubText}" Text="{m:T prof_subtitle}" Margin="0,4,0,18"/>
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Command="{Binding RestoreCommand}" Content="{m:T prof_restore}" Margin="12,0,0,0"/>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource BodyText}" FontWeight="SemiBold" Text="{Binding Status}"/>
+                        <TextBlock Style="{StaticResource CaptionText}" Text="{m:T prof_note_overlay}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+            <ItemsControl ItemsSource="{Binding Items}">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Width="340" MinHeight="230">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Bottom" Margin="0,14,0,0" HorizontalAlignment="Stretch" CommandParameter="{Binding Def.Id}"
+                                        Command="{Binding DataContext.ApplyCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        Content="{Binding ActionLabel}" Style="{StaticResource PrimaryButton}"/>
+                                <StackPanel>
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Left" Style="{StaticResource IconText}" FontSize="26" Text="{Binding Glyph}" Foreground="{DynamicResource AccentBrush}" Margin="0,0,10,0"/>
+                                        <TextBlock Style="{StaticResource SectionText}" Text="{Binding Title}" VerticalAlignment="Center"/>
+                                        <Border Style="{StaticResource Pill}" HorizontalAlignment="Right" Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}">
+                                            <TextBlock Style="{StaticResource CaptionText}" Foreground="{DynamicResource GoodBrush}" Text="{m:T prof_active}"/></Border>
+                                    </DockPanel>
+                                    <TextBlock Style="{StaticResource SubText}" Text="{Binding Description}" Margin="0,12,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionText}" Text="{m:T prof_saver_opts}"/>
+                    <Grid Margin="0,10,0,0">
+                        <TextBlock Style="{StaticResource SubText}" Text="{m:T prof_runtime}"/>
+                        <TextBlock HorizontalAlignment="Right" Style="{StaticResource BodyText}" Text="{Binding RuntimeText}"/>
+                    </Grid>
+                    <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding AdjustBrightness, Mode=TwoWay}" Margin="0,10,0,0" Content="{m:T prof_brightness}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionText}" Text="{m:T cinema_title}"/>
+                    <TextBlock Style="{StaticResource SubText}" Margin="0,4,0,0"><Run Text="{m:T cinema_browser}"/><Run Text=" "/><Run Text="{Binding BrowserName, Mode=OneWay}"/></TextBlock>
+                    <WrapPanel Margin="0,12,0,0">
+                        <Button Command="{Binding LaunchCommand}" CommandParameter="netflix" Content="Netflix"/>
+                        <Button Command="{Binding LaunchCommand}" CommandParameter="youtube" Content="YouTube"/>
+                        <Button Command="{Binding AccelerationCommand}" Content="{m:T cinema_accel}"/>
+                        <Button Command="{Binding OpenToolCommand}" CommandParameter="ms-settings:quietmomentshome" Content="{m:T cinema_focus}"/>
+                        <Button Command="{Binding OpenToolCommand}" CommandParameter="ms-settings:powersleep" Content="{m:T cinema_power}"/>
+                    </WrapPanel>
+                    <TextBlock Style="{StaticResource CaptionText}" Text="{m:T cinema_media_hint}" Margin="0,12,0,6"/>
+                    <WrapPanel>
+                        <Button Command="{Binding MediaCommand}" CommandParameter="prev" Content="&#xE892;" FontFamily="{StaticResource IconFont}"/>
+                        <Button Command="{Binding MediaCommand}" CommandParameter="play" Content="&#xE768;" FontFamily="{StaticResource IconFont}"/>
+                        <Button Command="{Binding MediaCommand}" CommandParameter="next" Content="&#xE893;" FontFamily="{StaticResource IconFont}"/>
+                        <Button Command="{Binding MediaCommand}" CommandParameter="voldown" Content="&#xE992;" FontFamily="{StaticResource IconFont}"/>
+                        <Button Command="{Binding MediaCommand}" CommandParameter="mute" Content="&#xE74F;" FontFamily="{StaticResource IconFont}"/>
+                        <Button Command="{Binding MediaCommand}" CommandParameter="volup" Content="&#xE995;" FontFamily="{StaticResource IconFont}"/>
+                        <Button Command="{Binding MediaCommand}" CommandParameter="full" Content="{m:T cinema_fullscreen}"/>
+                    </WrapPanel>
+                    <TextBlock Style="{StaticResource CaptionText}" Text="{m:T cinema_note}" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </DataTemplate>
+</ResourceDictionary>
